@@ -1,0 +1,6 @@
+name: astrbot_plugin_paradox
+display_name: Paradox 游戏资讯
+desc: 查询 Paradox Interactive 旗下游戏的开发资讯、新闻和官方 Wiki 文档
+version: v1.0.0
+author: YCHDDZZ
+repo: https://github.com/YCHDDZZ/astrbot_plugin_paradox

@@ -1,0 +1,105 @@
+{
+  "news_count": {
+    "description": "每次查询返回的新闻条数",
+    "type": "int",
+    "default": 5,
+    "hint": "1-20 之间"
+  },
+  "wiki_max_chars": {
+    "description": "Wiki 搜索结果最大字符数",
+    "type": "int",
+    "default": 2000,
+    "hint": "控制返回内容的长度"
+  },
+  "enable_cache": {
+    "description": "启用新闻缓存（避免频繁请求）",
+    "type": "bool",
+    "default": true
+  },
+  "cache_ttl": {
+    "description": "新闻缓存过期时间（秒）",
+    "type": "int",
+    "default": 3600,
+    "hint": "默认 1 小时"
+  },
+  "default_output_mode": {
+    "description": "默认输出模式",
+    "type": "string",
+    "default": "text",
+    "hint": "text=纯文字, image=图片模式（将新闻转为卡片图片）",
+    "options": ["text", "image"]
+  },
+  "enable_output_mode_switch": {
+    "description": "允许在命令中使用 /output 切换输出模式",
+    "type": "bool",
+    "default": true
+  },
+  "custom_commands": {
+    "description": "自定义快捷指令配置",
+    "type": "template_list",
+    "templates": {
+      "quick_news": {
+        "name": "快捷新闻",
+        "hint": "设置一个快捷指令直接查某游戏的新闻",
+        "items": {
+          "command": {
+            "description": "指令名（不含 / 前缀）",
+            "type": "string",
+            "default": "stellaris"
+          },
+          "alias": {
+            "description": "别名，多个用逗号分隔",
+            "type": "string",
+            "default": ""
+          },
+          "game": {
+            "description": "对应的游戏名",
+            "type": "string",
+            "default": "Stellaris"
+          },
+          "count": {
+            "description": "返回新闻条数",
+            "type": "int",
+            "default": 3
+          }
+        }
+      }
+    }
+  },
+  "enabled": {
+    "description": "是否启用插件",
+    "type": "bool",
+    "default": true
+  },
+  "whitelist_mode": {
+    "description": "黑白名单模式",
+    "type": "string",
+    "default": "disabled",
+    "hint": "disabled=关闭, whitelist=白名单(仅允许列表中的用户/群), blacklist=黑名单(禁止列表中的用户/群)",
+    "options": ["disabled", "whitelist", "blacklist"]
+  },
+  "allowed_users": {
+    "description": "允许使用的用户 ID（每行一个）",
+    "type": "text",
+    "default": "",
+    "hint": "whitelist 模式下生效，用户 ID 每行一个"
+  },
+  "allowed_groups": {
+    "description": "允许使用的群聊 ID（每行一个）",
+    "type": "text",
+    "default": "",
+    "hint": "whitelist 模式下生效，群聊 ID 每行一个"
+  },
+  "blocked_users": {
+    "description": "禁止使用的用户 ID（每行一个）",
+    "type": "text",
+    "default": "",
+    "hint": "blacklist 模式下生效，用户 ID 每行一个"
+  },
+  "blocked_groups": {
+    "description": "禁止使用的群聊 ID（每行一个）",
+    "type": "text",
+    "default": "",
+    "hint": "blacklist 模式下生效，群聊 ID 每行一个"
+  }
+}
